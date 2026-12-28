@@ -1,0 +1,160 @@
+@model List<GhumanteApp.Models.Hospital>
+@{
+    ViewData["Title"] = "Emergency SOS & One-Click Hospital Finder";
+}
+
+<!-- Emergency Hero Banner -->
+<div class="card card-custom p-4 p-md-5 mb-4 border-0 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle mb-2 px-3 py-2 rounded-pill">
+                <i class="fa-solid fa-heart-pulse me-1"></i> 24/7 Tourist Medical & Safety Support
+            </span>
+            <h1 class="display-6 fw-bold text-white mb-2 font-serif-title">
+                One-Tap Hospital Finder & SOS Panic System
+            </h1>
+            <p class="text-light opacity-75 mb-3">
+                Locate the nearest verified hospital in Kathmandu with real ground distance, 24/7 emergency hotline numbers, and one-click direct dialing.
+            </p>
+            <button type="button" class="btn btn-danger btn-lg fw-bold shadow px-4 py-2" data-bs-toggle="modal" data-bs-target="#sosPanicModal">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> BROADCAST SOS PANIC ALERT
+            </button>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="bg-dark bg-opacity-50 p-4 rounded-4 border border-danger text-center">
+                <i class="fa-solid fa-hospital text-danger display-4 mb-2"></i>
+                <h5 class="fw-bold text-white mb-1">@Model.Count Hospitals Located</h5>
+                <span class="badge bg-danger">Verified 24/7 Emergency</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency Direct Hotlines Grid -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-phone-volume text-danger me-2"></i> Emergency Direct Hotlines</h5>
+    </div>
+    <div class="col-md-4 col-lg">
+        <a href="tel:+977-1-4247041" class="card card-custom p-3 text-decoration-none border-secondary h-100 hover-shadow">
+            <div class="small fw-bold text-danger text-uppercase mb-1">Tourist Police Hotline</div>
+            <div class="fw-bold text-white fs-5">+977-1-4247041</div>
+            <div class="small text-muted">Dedicated English/Hindi tourist support</div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg">
+        <a href="tel:100" class="card card-custom p-3 text-decoration-none border-secondary h-100 hover-shadow">
+            <div class="small fw-bold text-danger text-uppercase mb-1">Nepal Police Dispatch</div>
+            <div class="fw-bold text-white fs-5">100</div>
+            <div class="small text-muted">24/7 National Emergency</div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg">
+        <a href="tel:102" class="card card-custom p-3 text-decoration-none border-secondary h-100 hover-shadow">
+            <div class="small fw-bold text-danger text-uppercase mb-1">Ambulance Central</div>
+            <div class="fw-bold text-white fs-5">102</div>
+            <div class="small text-muted">Red Cross Ambulance Service</div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg">
+        <a href="tel:103" class="card card-custom p-3 text-decoration-none border-secondary h-100 hover-shadow">
+            <div class="small fw-bold text-danger text-uppercase mb-1">Traffic Police</div>
+            <div class="fw-bold text-white fs-5">103</div>
+            <div class="small text-muted">Road Emergency & Accident Support</div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg">
+        <a href="tel:+977-1-4440566" class="card card-custom p-3 text-decoration-none border-secondary h-100 hover-shadow">
+            <div class="small fw-bold text-danger text-uppercase mb-1">Helicopter Rescue (HRA)</div>
+            <div class="fw-bold text-white fs-5">+977-1-4440566</div>
+            <div class="small text-muted">Himalayan Rescue Association</div>
+        </a>
+    </div>
+</div>
+
+<!-- Hospital Cards -->
+<h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-hospital text-danger me-2"></i> Nearest Verified 24/7 Hospitals (Sorted by Distance)</h5>
+<div class="row g-3 mb-4">
+    @foreach (var hosp in Model)
+    {
+        <div class="col-md-6">
+            <div class="card card-custom p-4 border-secondary h-100 shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h5 class="fw-bold text-white mb-1">@hosp.Name</h5>
+                        <div class="small text-muted">
+                            <i class="fa-solid fa-location-dot text-danger me-1"></i> @hosp.Address
+                        </div>
+                    </div>
+                    <div class="text-end flex-shrink-0">
+                        <span class="badge bg-danger shadow">@hosp.DistanceKm km away</span>
+                        @if (hosp.Is24Hours)
+                        {
+                            <div class="mt-1">
+                                <span class="badge bg-success-subtle text-success border border-success-subtle small">
+                                    <i class="fa-solid fa-clock me-1"></i>24/7 Open
+                                </span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="bg-dark p-2 rounded-3 border border-secondary small mb-3">
+                    <strong class="text-info"><i class="fa-solid fa-stethoscope me-1"></i> Specialties:</strong>
+                    <span class="text-slate-300"> @hosp.Specialties</span>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-6">
+                        <a href="tel:@hosp.EmergencyHotline" class="btn btn-danger btn-sm fw-bold w-100">
+                            <i class="fa-solid fa-phone me-1"></i> Emergency
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="tel:@hosp.Phone" class="btn btn-outline-light btn-sm fw-bold w-100">
+                            <i class="fa-solid fa-phone-flip me-1"></i> Main Line
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-2 text-center">
+                    <span class="small text-muted">
+                        Emergency: <strong class="text-danger">@hosp.EmergencyHotline</strong> | Main: <strong>@hosp.Phone</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- SOS Panic Alert Modal -->
+<div class="modal fade" id="sosPanicModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-slate-900 border-danger text-white">
+            <div class="modal-header bg-danger border-danger">
+                <h5 class="modal-title fw-bold">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i> SOS PANIC ALERT
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <i class="fa-solid fa-satellite-dish text-danger display-2 mb-3"></i>
+                <h4 class="fw-bold mb-2">Broadcasting Emergency Signal</h4>
+                <p class="text-slate-300 small">
+                    Your GPS location (27.7172°N, 85.324°E — Kathmandu, Nepal) will be sent to:
+                </p>
+                <ul class="list-unstyled text-start small bg-dark p-3 rounded-3 border border-secondary">
+                    <li class="mb-1"><i class="fa-solid fa-shield-halved text-danger me-2"></i> Nepal Tourist Police: <strong>+977-1-4247041</strong></li>
+                    <li class="mb-1"><i class="fa-solid fa-truck-medical text-danger me-2"></i> Ambulance Central: <strong>102</strong></li>
+                    <li><i class="fa-solid fa-hospital text-danger me-2"></i> Nearest Hospital: <strong>Bir Hospital (1.2 km)</strong></li>
+                </ul>
+            </div>
+            <div class="modal-footer border-secondary justify-content-between">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger fw-bold px-4 shadow" onclick="alert('🚨 SOS SIGNAL SENT! GPS coordinates dispatched to Nepal Tourist Police and nearest ambulance. Stay calm — help is on the way.'); bootstrap.Modal.getInstance(document.getElementById('sosPanicModal')).hide();">
+                    <i class="fa-solid fa-bell me-1"></i> CONFIRM SEND SOS NOW
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

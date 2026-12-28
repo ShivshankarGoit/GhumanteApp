@@ -1,0 +1,188 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ghumante (Smart Tourism App)</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- FontAwesome 6 Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        h1, h2, h3, h4, h5, .font-serif-title {
+            font-family: 'Outfit', sans-serif;
+        }
+        .bg-ghumante-dark {
+            background-color: #1e293b;
+        }
+        .border-ghumante {
+            border-color: #334155 !important;
+        }
+        .text-emerald-custom {
+            color: #10b981;
+        }
+        .bg-emerald-custom {
+            background-color: #10b981;
+        }
+        .navbar-ghumante {
+            background-color: #0f172a;
+            border-bottom: 1px solid #334155;
+        }
+        .card-custom {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Top Emergency Helpline Banner -->
+    <div class="bg-success text-white py-1 px-3 text-center small fw-semibold">
+        🇳🇵 Kathmandu Tourist Safety Line: <strong>+977-1-4247041</strong> | Police: <strong>100</strong> | Ambulance: <strong>102</strong>
+    </div>
+
+    <!-- Bootstrap 5 Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-ghumante sticky-top shadow">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand d-flex items-center gap-2" href="@Url.Action("Index", "Places")">
+                <span class="badge bg-success fs-5 p-2 rounded-3">घु</span>
+                <div>
+                    <span class="fw-bold tracking-tight text-white fs-4">GHUMANTE</span>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle ms-1 small">घुमन्ते</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGhumante">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarGhumante">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "Places", new { radiusKm = 10.0 })">
+                            <i class="fa-solid fa-compass text-success me-1"></i> Explore (10km Radius)
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "StayAndMove")">
+                            <i class="fa-solid fa-hotel text-primary me-1"></i> Stay & Move (Hotels + Rides)
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "EatNearby")">
+                            <i class="fa-solid fa-utensils text-warning me-1"></i> Eat Nearby
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "TripPlanner")">
+                            <i class="fa-solid fa-route text-success me-1"></i> Trip Planner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-danger" href="@Url.Action("Index", "Emergency")">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Emergency SOS & Hospitals
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "Tools")">
+                            <i class="fa-solid fa-wrench text-info me-1"></i> Tools & Etiquette
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Side User Authentication & SOS Trigger -->
+                <div class="d-flex items-center gap-3">
+                    @{
+                        var userEmail = Context.Session.GetString("UserEmail");
+                        var userName = Context.Session.GetString("UserName");
+                    }
+
+                    @if (!string.IsNullOrEmpty(userEmail))
+                    {
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light btn-sm dropdown-toggle fw-bold" type="button" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-user-check text-success me-1"></i> @userName
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                                <li><a class="dropdown-item disabled text-muted"><i class="fa-solid fa-location-dot me-2"></i> Location: Thamel, Ktm</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-outline-success btn-sm fw-bold">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> User Login
+                        </a>
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-success btn-sm fw-bold">
+                            <i class="fa-solid fa-user-plus me-1"></i> Register
+                        </a>
+                    }
+
+                    <a href="@Url.Action("Index", "Emergency")" class="btn btn-danger btn-sm fw-extrabold shadow animate-pulse">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i> SOS PANIC
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Global Alert Notifications -->
+    <div class="container mt-3">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-circle-info me-2"></i> @TempData["InfoMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+
+    <!-- Main View Body -->
+    <div class="container my-4 flex-grow-1">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-4 bg-ghumante-dark border-top border-secondary text-muted small">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between items-center gap-2">
+            <div>
+                <strong class="text-white">GHUMANTE — Smart Tourism Companion (.NET + SQL Server SSMS)</strong>
+                <div>Guiding Every Traveller — Where to Go, Where to Stay, and How to Stay Safe</div>
+            </div>
+            <div class="text-white-50">
+                🇳🇵 Nepal Tourism Board Partner | Emergency Hotline: 100 / 102
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

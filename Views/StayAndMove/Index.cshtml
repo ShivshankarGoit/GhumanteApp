@@ -1,0 +1,140 @@
+@using GhumanteApp.Models
+@{
+    ViewData["Title"] = "Stay & Move — Hotels and Ride Booking";
+    var hotels = ViewBag.Hotels as List<Hotel> ?? new List<Hotel>();
+}
+
+<!-- View Header Banner -->
+<div class="card card-custom p-4 p-md-5 mb-4 border-0 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #1e3a5f 100%);">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2 px-3 py-2 rounded-pill">
+                <i class="fa-solid fa-hotel me-1"></i> Verified Kathmandu Accommodation & Transport
+            </span>
+            <h1 class="display-6 fw-bold text-white mb-2 font-serif-title">
+                Where to Stay & How to Move
+            </h1>
+            <p class="text-light opacity-75 mb-0">
+                Book verified Kathmandu hotels with real pricing and request in-app rides to any destination. All hotels are tourism board verified.
+            </p>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="bg-dark bg-opacity-50 p-4 rounded-4 border border-secondary text-center">
+                <i class="fa-solid fa-bed text-primary display-4 mb-2"></i>
+                <h5 class="fw-bold text-white mb-1">@hotels.Count Verified Hotels</h5>
+                <span class="badge bg-primary">Tourism Board Certified</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <!-- Left Column: Ride Booking Form -->
+    <div class="col-lg-5">
+        <div class="card card-custom p-4 shadow-sm border-secondary h-100">
+            <h4 class="fw-bold text-white mb-1">
+                <i class="fa-solid fa-taxi text-success me-2"></i> In-App Ride Booking
+            </h4>
+            <p class="text-muted small mb-4">Request a ride to any tourist destination in Kathmandu Valley.</p>
+
+            <form asp-action="BookRide" method="post">
+                <div class="mb-3">
+                    <label class="form-label small text-muted fw-bold">
+                        <i class="fa-solid fa-location-crosshairs text-success me-1"></i> Pickup Location
+                    </label>
+                    <input type="text" name="pickup" class="form-control bg-dark text-white border-secondary fw-semibold"
+                           value="Current Location (Thamel Center)" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small text-muted fw-bold">
+                        <i class="fa-solid fa-location-dot text-danger me-1"></i> Drop Location
+                    </label>
+                    <input type="text" name="drop" class="form-control bg-dark text-white border-secondary fw-semibold"
+                           value="@ViewBag.SelectedDestination" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small text-muted fw-bold">
+                        <i class="fa-solid fa-car text-info me-1"></i> Vehicle Type
+                    </label>
+                    <select name="vehicle" class="form-select bg-dark text-white border-secondary fw-bold">
+                        <option value="City Taxi (Metred)">🚕 City Taxi (Metred) — Est. NPR 350</option>
+                        <option value="Safa Eco EV Taxi">⚡ Safa Eco EV Taxi — Est. NPR 300</option>
+                        <option value="Motorbike / Scooter">🛵 Motorbike Share — Est. NPR 120</option>
+                        <option value="4WD Himalayan SUV">🚙 4WD Himalayan SUV — Est. NPR 750</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 fw-bold py-2 shadow-sm rounded-3">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Confirm Ride Booking
+                </button>
+            </form>
+
+            <!-- Transport Fare Reference -->
+            <div class="mt-4 bg-dark p-3 rounded-3 border border-secondary">
+                <h6 class="fw-bold text-info small mb-2"><i class="fa-solid fa-circle-info me-1"></i> Standard Fare Guide</h6>
+                <ul class="list-unstyled small text-slate-300 mb-0">
+                    <li class="mb-1"><i class="fa-solid fa-check text-success me-1"></i> Taxi Base: NPR 60 + NPR 50/km</li>
+                    <li class="mb-1"><i class="fa-solid fa-check text-success me-1"></i> Ride-Hailing (Pathao): NPR 100–300 avg</li>
+                    <li class="mb-1"><i class="fa-solid fa-check text-success me-1"></i> Airport Prepaid Taxi: NPR 800–1,200</li>
+                    <li><i class="fa-solid fa-check text-success me-1"></i> Night Surcharge (10 PM–6 AM): +50%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Verified Hotels -->
+    <div class="col-lg-7">
+        <div class="card card-custom p-4 shadow-sm border-secondary">
+            <h4 class="fw-bold text-white mb-3">
+                <i class="fa-solid fa-building text-primary me-2"></i> Verified Hotels in Kathmandu
+            </h4>
+
+            <div class="vstack gap-3">
+                @foreach (var hotel in hotels)
+                {
+                    <div class="bg-dark p-3 rounded-3 border border-secondary">
+                        <div class="d-flex gap-3 align-items-start">
+                            <img src="@hotel.Image" class="rounded-3 object-fit-cover flex-shrink-0"
+                                 style="width: 140px; height: 100px;" alt="@hotel.Name" />
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div>
+                                        <h6 class="fw-bold text-white mb-0">@hotel.Name</h6>
+                                        <span class="badge bg-secondary-subtle text-secondary small">@hotel.Category</span>
+                                    </div>
+                                    <span class="badge bg-dark text-warning border border-secondary">
+                                        <i class="fa-solid fa-star me-1"></i>@hotel.Rating (@hotel.ReviewsCount)
+                                    </span>
+                                </div>
+
+                                <div class="small text-muted mb-1">
+                                    <i class="fa-solid fa-location-dot text-danger me-1"></i> @hotel.LocationAddress
+                                </div>
+
+                                <div class="small text-slate-300 mb-2">
+                                    <i class="fa-solid fa-tags text-info me-1"></i> @hotel.Amenities
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="fw-bold text-success">
+                                        $@hotel.PricePerNightUSD / night <span class="text-muted small">(NPR @hotel.PriceNPR.ToString("N0"))</span>
+                                    </div>
+                                    <form asp-action="BookHotel" method="post" class="d-inline">
+                                        <input type="hidden" name="hotelId" value="@hotel.HotelId" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm fw-bold">
+                                            <i class="fa-solid fa-calendar-check me-1"></i> Book Now
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>

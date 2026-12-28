@@ -1,0 +1,45 @@
+@model GhumanteApp.Models.LoginViewModel
+@{
+    ViewData["Title"] = "User Login";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card card-custom p-4 p-md-5 shadow-lg border-secondary">
+            <div class="text-center mb-4">
+                <span class="badge bg-success fs-3 p-3 rounded-circle mb-2">घु</span>
+                <h2 class="fw-bold text-white font-serif-title">User Account Login</h2>
+                <p class="text-muted small">Access your saved Kathmandu location and 10 km spatial recommendations.</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light small fw-bold">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-success border-secondary"><i class="fa-solid fa-envelope"></i></span>
+                        <input asp-for="Email" class="form-control bg-dark text-white border-secondary" placeholder="tourist@ghumante.np" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-light small fw-bold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-success border-secondary"><i class="fa-solid fa-lock"></i></span>
+                        <input asp-for="Password" class="form-control bg-dark text-white border-secondary" type="password" placeholder="••••••••" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 fw-bold py-2.5 shadow">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In to Ghumante
+                </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top border-secondary small">
+                <span class="text-muted">Don't have an account yet?</span>
+                <a href="@Url.Action("Register", "Account")" class="text-success fw-bold ms-1">Create Account</a>
+            </div>
+        </div>
+    </div>
+</div>

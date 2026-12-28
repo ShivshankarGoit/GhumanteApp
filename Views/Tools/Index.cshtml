@@ -1,0 +1,223 @@
+@{
+    ViewData["Title"] = "Traveler Utilities — Currency, Etiquette, Fares & Embassies";
+}
+
+<!-- View Header Banner -->
+<div class="card card-custom p-4 p-md-5 mb-4 border-0 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #134e4a 100%);">
+    <span class="badge bg-info-subtle text-info border border-info-subtle mb-2 px-3 py-2 rounded-pill">
+        <i class="fa-solid fa-wrench me-1"></i> Essential Traveler Utility Toolkit
+    </span>
+    <h1 class="display-6 fw-bold text-white mb-2 font-serif-title">
+        Currency, Transport Fares, Etiquette & Embassies
+    </h1>
+    <p class="text-light opacity-75 mb-0">
+        Everything you need for a smooth and respectful journey in Nepal: fair transport pricing, temple customs, FX conversion, and emergency embassy details.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <!-- Currency Converter -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 border-secondary h-100 shadow-sm">
+            <h4 class="fw-bold text-white mb-3">
+                <i class="fa-solid fa-calculator text-success me-2"></i> Nepal Foreign Exchange Converter
+            </h4>
+            <div class="row g-3 mb-3">
+                <div class="col-4">
+                    <label class="form-label small text-muted fw-bold">Amount</label>
+                    <input type="number" id="fxAmount" value="100" class="form-control bg-dark text-white border-secondary fw-bold" oninput="convertCurrency()" />
+                </div>
+                <div class="col-4">
+                    <label class="form-label small text-muted fw-bold">From</label>
+                    <select id="fxFrom" class="form-select bg-dark text-white border-secondary fw-bold" onchange="convertCurrency()">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="NPR">NPR (रु)</option>
+                    </select>
+                </div>
+                <div class="col-4">
+                    <label class="form-label small text-muted fw-bold">To</label>
+                    <select id="fxTo" class="form-select bg-dark text-white border-secondary fw-bold" onchange="convertCurrency()">
+                        <option value="NPR" selected>NPR (रु)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="INR">INR (₹)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-dark p-4 rounded-3 border border-success text-center" style="background: rgba(16,185,129,0.08) !important;">
+                <div class="small text-success fw-semibold mb-1">Converted Amount</div>
+                <div class="display-5 fw-bold text-white" id="fxResult">NPR 13,350.00</div>
+                <div class="small text-muted mt-2">
+                    1 USD ≈ 133.50 NPR | 1 EUR ≈ 145.20 NPR | 1 INR ≈ 1.60 NPR
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cultural Etiquette -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 border-secondary h-100 shadow-sm">
+            <h4 class="fw-bold text-white mb-3">
+                <i class="fa-solid fa-hands-praying text-info me-2"></i> Temple & Cultural Etiquette
+            </h4>
+            <div class="vstack gap-2">
+                <div class="bg-dark p-3 rounded-3 border border-secondary">
+                    <h6 class="fw-bold text-white mb-1"><i class="fa-solid fa-check-circle text-success me-2"></i>Greeting Custom (Namaste)</h6>
+                    <p class="small text-slate-300 mb-0">Press your palms together in front of your chest and say "Namaste" or "Namaskar" to greet locals with respect.</p>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary">
+                    <h6 class="fw-bold text-white mb-1"><i class="fa-solid fa-check-circle text-success me-2"></i>Temple & Sacred Site Rules</h6>
+                    <p class="small text-slate-300 mb-0">Always remove shoes and leather gear before stepping onto temple platforms. Walk around stupas, shrines, and mani walls in a clockwise direction.</p>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary">
+                    <h6 class="fw-bold text-white mb-1"><i class="fa-solid fa-check-circle text-success me-2"></i>Photography Etiquette</h6>
+                    <p class="small text-slate-300 mb-0">Always request permission before taking photos of individuals, sadhus, monks, or inside temple courtyards. Some shrines strictly forbid cameras.</p>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary">
+                    <h6 class="fw-bold text-white mb-1"><i class="fa-solid fa-check-circle text-success me-2"></i>Hand Usage & Dining</h6>
+                    <p class="small text-slate-300 mb-0">Use your right hand for eating, passing food, or giving/receiving money, as the left hand is traditionally reserved for personal hygiene.</p>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary">
+                    <h6 class="fw-bold text-white mb-1"><i class="fa-solid fa-check-circle text-success me-2"></i>Modest Dress Code</h6>
+                    <p class="small text-slate-300 mb-0">Wear clothes that cover shoulders and knees when visiting temples, stupas, or rural villages.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transport Fare Guide -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 border-secondary shadow-sm">
+            <h4 class="fw-bold text-white mb-3">
+                <i class="fa-solid fa-taxi text-warning me-2"></i> Kathmandu Standard Transport Fare Ranges
+            </h4>
+            <div class="vstack gap-2">
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-white">🚕 Metred Taxi (Standard)</div>
+                        <div class="small text-muted">Night rate (10 PM – 6 AM) has 50% surcharge.</div>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-2">NPR 60 base + NPR 50/km</span>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-white">📱 Ride-Hailing (Pathao/InDrive)</div>
+                        <div class="small text-muted">In-app digital fare payment or exact cash.</div>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-2">NPR 100 – 300 avg</span>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-white">⚡ Electric Tempo (Safa Tempo)</div>
+                        <div class="small text-muted">Eco-friendly green/white electric three-wheelers.</div>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-2">NPR 20 – 35 fixed</span>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-white">🚌 Local Bus / Microbus</div>
+                        <div class="small text-muted">Budget travel; can be crowded during peak hours.</div>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-2">NPR 25 – 50</span>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-white">✈️ Airport Taxi (Prepaid)</div>
+                        <div class="small text-muted">Official counter inside TIA arrivals hall.</div>
+                    </div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-2">NPR 800 – 1,200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Embassy Directory -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 border-secondary shadow-sm">
+            <h4 class="fw-bold text-white mb-3">
+                <i class="fa-solid fa-building-columns text-primary me-2"></i> Embassy Directory in Kathmandu
+            </h4>
+            <div class="vstack gap-2">
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇺🇸 Embassy of United States</h6>
+                        <div class="small text-muted">Maharajgunj, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4238000</div>
+                    </div>
+                    <a href="tel:+977-1-4238000" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇮🇳 Embassy of India</h6>
+                        <div class="small text-muted">Kapurdhara Marg, Lazimpat, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4410900</div>
+                    </div>
+                    <a href="tel:+977-1-4410900" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇬🇧 Embassy of United Kingdom</h6>
+                        <div class="small text-muted">Lainchaur, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4233333</div>
+                    </div>
+                    <a href="tel:+977-1-4233333" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇨🇳 Embassy of China</h6>
+                        <div class="small text-muted">Baluwatar, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4411740</div>
+                    </div>
+                    <a href="tel:+977-1-4411740" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇦🇺 Embassy of Australia</h6>
+                        <div class="small text-muted">Bansbari, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4371678</div>
+                    </div>
+                    <a href="tel:+977-1-4371678" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+                <div class="bg-dark p-3 rounded-3 border border-secondary d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">🇩🇪 Embassy of Germany</h6>
+                        <div class="small text-muted">Gyaneshwor, Kathmandu</div>
+                        <div class="small text-info fw-semibold">📞 +977-1-4217200</div>
+                    </div>
+                    <a href="tel:+977-1-4217200" class="btn btn-outline-light btn-sm fw-bold">Call</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const rates = { USD: 133.5, EUR: 145.2, GBP: 172.0, INR: 1.6, AUD: 88.4, CAD: 98.1, NPR: 1.0 };
+
+    function convertCurrency() {
+        const amount = parseFloat(document.getElementById('fxAmount').value) || 0;
+        const from = document.getElementById('fxFrom').value;
+        const to = document.getElementById('fxTo').value;
+
+        let nprVal = amount;
+        if (from !== 'NPR') {
+            nprVal = amount * (rates[from] || 133.5);
+        }
+        let result = nprVal;
+        if (to !== 'NPR') {
+            result = nprVal / (rates[to] || 133.5);
+        }
+
+        const symbols = { USD: '$', EUR: '€', GBP: '£', INR: '₹', NPR: 'NPR ' };
+        const sym = symbols[to] || '';
+        document.getElementById('fxResult').innerText = sym + result.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+</script>
+}
