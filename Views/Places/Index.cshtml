@@ -4,60 +4,88 @@
 }
 
 <!-- Hero Section with User Location & 10 km Radius Filter -->
-<div class="card card-custom p-4 p-md-5 mb-4 border-0 bg-gradient shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #064e3b 100%);">
+<div class="card card-custom p-4 p-md-5 mb-4 border-0 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #131c31 0%, #064e3b 100%);">
     <div class="row align-items-center">
         <div class="col-lg-8">
             <span class="badge bg-success-subtle text-success border border-success-subtle mb-2 px-3 py-2 rounded-pill">
                 <i class="fa-solid fa-location-crosshairs me-1"></i> Location-Aware Spatial Distance Search
             </span>
 
+            @{
+                var selectedCity = ViewBag.SelectedCity as string ?? "Kathmandu";
+                var searchQuery = ViewBag.SearchQuery as string ?? "";
+            }
             <h1 class="display-6 fw-bold text-white mb-2 font-serif-title">
-                Explore Places Near You in Kathmandu
+                Explore Places Near @selectedCity
             </h1>
 
             <p class="text-light opacity-75 mb-4">
-                @if (Model.IsLoggedIn)
+                @if (!string.IsNullOrWhiteSpace(searchQuery))
                 {
-                    <span>Welcome <strong>@Model.LoggedInUserName</strong>! Displaying places within <strong>@Model.RadiusKm km</strong> of your current location (Lat: @Model.UserLat, Lng: @Model.UserLng).</span>
+                    <span>Showing Nepal-wide matches for <strong>"@searchQuery"</strong> (distances from <strong>@selectedCity</strong>).</span>
                 }
                 else
                 {
-                    <span>Find places to visit within <strong>10 km radius</strong> of your location. Log in to save custom GPS coordinates.</span>
+                    <span>Switch your current city or search by place/city across all of Nepal.</span>
                 }
             </p>
 
-            <!-- 10 KM Location Proximity Filter Form -->
+            <!-- Location, Search & Radius Filter Form -->
             <form method="get" action="@Url.Action("Index", "Places")" class="bg-dark bg-opacity-75 p-3 rounded-4 border border-secondary shadow-sm">
-                <div class="row g-3 align-items-center">
-                    <div class="col-md-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
                         <label class="form-label text-light small fw-bold mb-1">
-                            <i class="fa-solid fa-ruler-horizontal text-success me-1"></i> Distance Radius (Km)
+                            <i class="fa-solid fa-location-dot text-success me-1"></i> Current City
+                        </label>
+                        <select name="city" class="form-select form-select-sm bg-slate-800 text-white border-secondary fw-bold" onchange="this.form.submit()">
+                            <option value="Kathmandu" selected="@(selectedCity == "Kathmandu")">Kathmandu</option>
+                            <option value="Pokhara" selected="@(selectedCity == "Pokhara")">Pokhara</option>
+                            <option value="Bhaktapur" selected="@(selectedCity == "Bhaktapur")">Bhaktapur</option>
+                            <option value="Chitwan" selected="@(selectedCity == "Chitwan")">Chitwan</option>
+                            <option value="Lumbini" selected="@(selectedCity == "Lumbini")">Lumbini</option>
+                            <option value="Janakpur" selected="@(selectedCity == "Janakpur")">Janakpur</option>
+                            <option value="Mustang" selected="@(selectedCity == "Mustang")">Mustang</option>
+                            <option value="Ilam" selected="@(selectedCity == "Ilam")">Ilam</option>
+                            <option value="Rara" selected="@(selectedCity == "Rara")">Rara (Mugu)</option>
+                            <option value="Bardiya" selected="@(selectedCity == "Bardiya")">Bardiya</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label text-light small fw-bold mb-1">
+                            <i class="fa-solid fa-magnifying-glass text-warning me-1"></i> Search Place / City
+                        </label>
+                        <input type="text" name="q" value="@searchQuery" class="form-control form-control-sm" placeholder="e.g. Pokhara, Temple..." />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label text-light small fw-bold mb-1">
+                            <i class="fa-solid fa-ruler-horizontal text-success me-1"></i> Radius
                         </label>
                         <select name="radiusKm" class="form-select form-select-sm bg-slate-800 text-white border-secondary fw-bold" onchange="this.form.submit()">
-                            <option value="3.0" selected="@(Model.RadiusKm == 3.0)">Within 3 km</option>
-                            <option value="5.0" selected="@(Model.RadiusKm == 5.0)">Within 5 km</option>
-                            <option value="10.0" selected="@(Model.RadiusKm == 10.0)">Within 10 km (Recommended)</option>
-                            <option value="15.0" selected="@(Model.RadiusKm == 15.0)">Within 15 km</option>
-                            <option value="30.0" selected="@(Model.RadiusKm == 30.0)">Within 30 km (Valley Wide)</option>
+                            <option value="5.0" selected="@(Model.RadiusKm == 5.0)">5 km</option>
+                            <option value="10.0" selected="@(Model.RadiusKm == 10.0)">10 km</option>
+                            <option value="25.0" selected="@(Model.RadiusKm == 25.0)">25 km</option>
+                            <option value="1000.0" selected="@(Model.RadiusKm >= 1000.0)">All Nepal</option>
                         </select>
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-2">
                         <label class="form-label text-light small fw-bold mb-1">
-                            <i class="fa-solid fa-filter text-info me-1"></i> Category Filter
+                            <i class="fa-solid fa-filter text-info me-1"></i> Category
                         </label>
                         <select name="category" class="form-select form-select-sm bg-slate-800 text-white border-secondary fw-bold" onchange="this.form.submit()">
-                            <option value="all" selected="@(Model.CategoryFilter == "all")">All Categories</option>
-                            <option value="heritage" selected="@(Model.CategoryFilter == "heritage")">UNESCO Heritage</option>
-                            <option value="nature" selected="@(Model.CategoryFilter == "nature")">Nature & Viewpoints</option>
-                            <option value="pilgrimage" selected="@(Model.CategoryFilter == "pilgrimage")">Pilgrimage & Sacred</option>
-                            <option value="adventure" selected="@(Model.CategoryFilter == "adventure")">Adventure & Hills</option>
+                            <option value="all" selected="@(Model.CategoryFilter == "all")">All</option>
+                            <option value="heritage" selected="@(Model.CategoryFilter == "heritage")">Heritage</option>
+                            <option value="nature" selected="@(Model.CategoryFilter == "nature")">Nature</option>
+                            <option value="pilgrimage" selected="@(Model.CategoryFilter == "pilgrimage")">Pilgrimage</option>
+                            <option value="adventure" selected="@(Model.CategoryFilter == "adventure")">Adventure</option>
                         </select>
                     </div>
 
-                    <div class="col-md-4 d-flex align-items-end">
+                    <div class="col-md-2">
                         <button type="submit" class="btn btn-success btn-sm w-100 fw-bold py-2 shadow">
-                            <i class="fa-solid fa-magnifying-glass-location me-1"></i> Apply 10km Filter
+                            <i class="fa-solid fa-magnifying-glass-location me-1"></i> Search
                         </button>
                     </div>
                 </div>
@@ -90,12 +118,13 @@
     {
         <div class="col-md-6 col-lg-4">
             <div class="card card-custom h-100 shadow-sm hover-shadow border-secondary overflow-hidden">
-                <div class="position-relative" style="height: 200px;">
+                <div class="position-relative overflow-hidden" style="height: 205px;">
                     <img src="@place.Image" class="w-100 h-100 object-fit-cover" alt="@place.Name" />
+                    <div class="position-absolute bottom-0 start-0 end-0 h-50" style="background: linear-gradient(to top, rgba(19, 28, 49, 0.9), transparent); pointer-events: none;"></div>
                     <div class="position-absolute top-0 start-0 m-3 d-flex gap-1">
                         @if (place.IsHeritage)
                         {
-                            <span class="badge bg-warning text-dark font-weight-bold shadow">
+                            <span class="badge bg-warning text-dark fw-bold shadow">
                                 <i class="fa-solid fa-award me-1"></i> UNESCO Heritage
                             </span>
                         }

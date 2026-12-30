@@ -67,10 +67,11 @@
     @foreach (var rest in Model)
     {
         <div class="col-md-6 col-lg-4">
-            <div class="card card-custom h-100 shadow-sm overflow-hidden border-secondary">
+            <div class="card card-custom h-100 shadow-sm hover-shadow overflow-hidden border-secondary">
                 <!-- Image -->
-                <div class="position-relative" style="height: 180px;">
+                <div class="position-relative overflow-hidden" style="height: 185px;">
                     <img src="@rest.Image" class="w-100 h-100 object-fit-cover" alt="@rest.Name" />
+                    <div class="position-absolute bottom-0 start-0 end-0 h-50" style="background: linear-gradient(to top, rgba(19, 28, 49, 0.9), transparent); pointer-events: none;"></div>
                     <div class="position-absolute top-0 start-0 m-2 d-flex gap-1 flex-wrap">
                         <span class="badge bg-dark text-warning border border-warning shadow small">
                             <i class="fa-solid fa-star me-1"></i>@rest.Rating (@rest.ReviewsCount)

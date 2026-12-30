@@ -1,6 +1,6 @@
 @using Microsoft.AspNetCore.Http
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,98 +14,75 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-        }
-        h1, h2, h3, h4, h5, .font-serif-title {
-            font-family: 'Outfit', sans-serif;
-        }
-        .bg-ghumante-dark {
-            background-color: #1e293b;
-        }
-        .border-ghumante {
-            border-color: #334155 !important;
-        }
-        .text-emerald-custom {
-            color: #10b981;
-        }
-        .bg-emerald-custom {
-            background-color: #10b981;
-        }
-        .navbar-ghumante {
-            background-color: #0f172a;
-            border-bottom: 1px solid #334155;
-        }
-        .card-custom {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 1rem;
-            color: #f8fafc;
-        }
-    </style>
+    <!-- Custom Website Theme -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    }
 
     <!-- Top Emergency Helpline Banner -->
-    <div class="bg-success text-white py-1 px-3 text-center small fw-semibold">
-        🇳🇵 Kathmandu Tourist Safety Line: <strong>+977-1-4247041</strong> | Police: <strong>100</strong> | Ambulance: <strong>102</strong>
+    <div class="ghumante-helpline-bar text-white py-1 px-3 text-center fw-semibold">
+        🇳🇵 Kathmandu Tourist Safety Line: <strong>+977-1-4247041</strong> &nbsp;|&nbsp; Police: <strong>100</strong> &nbsp;|&nbsp; Ambulance: <strong>102</strong>
     </div>
 
     <!-- Bootstrap 5 Header & Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-ghumante sticky-top shadow">
-        <div class="container-fluid px-lg-5">
-            <a class="navbar-brand d-flex items-center gap-2" href="@Url.Action("Index", "Places")">
-                <span class="badge bg-success fs-5 p-2 rounded-3">घु</span>
-                <div>
-                    <span class="fw-bold tracking-tight text-white fs-4">GHUMANTE</span>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle ms-1 small">घुमन्ते</span>
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-ghumante sticky-top shadow-sm">
+        <div class="container-fluid px-lg-4 px-xl-5">
+            <a class="navbar-brand d-flex align-items-center gap-2 me-lg-3" href="@Url.Action("Index", "Places")">
+                <span class="brand-mark">घु</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold tracking-tight text-white fs-4 lh-1">GHUMANTE</span>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle small">घुमन्ते</span>
                 </div>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGhumante">
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGhumante">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarGhumante">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                <ul class="navbar-nav me-auto mb-2 mb-xl-0 ms-xl-2 gap-1">
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "Places", new { radiusKm = 10.0 })">
-                            <i class="fa-solid fa-compass text-success me-1"></i> Explore (10km Radius)
+                        <a class="nav-link fw-semibold @(currentController == "Places" ? "active-nav" : "")" href="@Url.Action("Index", "Places", new { radiusKm = 10.0 })">
+                            <i class="fa-solid fa-compass text-success me-1"></i> Explore
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "StayAndMove")">
-                            <i class="fa-solid fa-hotel text-primary me-1"></i> Stay & Move (Hotels + Rides)
+                        <a class="nav-link fw-semibold @(currentController == "StayAndMove" ? "active-nav" : "")" href="@Url.Action("Index", "StayAndMove")">
+                            <i class="fa-solid fa-hotel text-primary me-1"></i> Stay & Move
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "EatNearby")">
+                        <a class="nav-link fw-semibold @(currentController == "EatNearby" ? "active-nav" : "")" href="@Url.Action("Index", "EatNearby")">
                             <i class="fa-solid fa-utensils text-warning me-1"></i> Eat Nearby
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "TripPlanner")">
+                        <a class="nav-link fw-semibold @(currentController == "TripPlanner" ? "active-nav" : "")" href="@Url.Action("Index", "TripPlanner")">
                             <i class="fa-solid fa-route text-success me-1"></i> Trip Planner
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-danger" href="@Url.Action("Index", "Emergency")">
-                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Emergency SOS & Hospitals
+                        <a class="nav-link fw-semibold text-danger @(currentController == "Emergency" ? "active-nav" : "")" href="@Url.Action("Index", "Emergency")">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Emergency SOS
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Url.Action("Index", "Tools")">
+                        <a class="nav-link fw-semibold @(currentController == "Tools" ? "active-nav" : "")" href="@Url.Action("Index", "Tools")">
                             <i class="fa-solid fa-wrench text-info me-1"></i> Tools & Etiquette
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold @(currentController == "Admin" ? "active-nav" : "")" href="@Url.Action("Index", "Admin")">
+                            <i class="fa-solid fa-shield-halved text-warning me-1"></i> Admin
                         </a>
                     </li>
                 </ul>
 
                 <!-- Right Side User Authentication & SOS Trigger -->
-                <div class="d-flex items-center gap-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
                     @{
                         var userEmail = Context.Session.GetString("UserEmail");
                         var userName = Context.Session.GetString("UserName");
@@ -127,14 +104,14 @@
                     else
                     {
                         <a href="@Url.Action("Login", "Account")" class="btn btn-outline-success btn-sm fw-bold">
-                            <i class="fa-solid fa-right-to-bracket me-1"></i> User Login
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Login
                         </a>
                         <a href="@Url.Action("Register", "Account")" class="btn btn-success btn-sm fw-bold">
                             <i class="fa-solid fa-user-plus me-1"></i> Register
                         </a>
                     }
 
-                    <a href="@Url.Action("Index", "Emergency")" class="btn btn-danger btn-sm fw-extrabold shadow animate-pulse">
+                    <a href="@Url.Action("Index", "Emergency")" class="btn btn-danger btn-sm fw-bold shadow animate-pulse">
                         <i class="fa-solid fa-triangle-exclamation me-1"></i> SOS PANIC
                     </a>
                 </div>
@@ -166,8 +143,8 @@
     </div>
 
     <!-- Footer -->
-    <footer class="mt-auto py-4 bg-ghumante-dark border-top border-secondary text-muted small">
-        <div class="container d-flex flex-column flex-sm-row justify-content-between items-center gap-2">
+    <footer class="mt-auto py-4 ghumante-footer text-muted small">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
             <div>
                 <strong class="text-white">GHUMANTE — Smart Tourism Companion (.NET + SQL Server SSMS)</strong>
                 <div>Guiding Every Traveller — Where to Go, Where to Stay, and How to Stay Safe</div>
